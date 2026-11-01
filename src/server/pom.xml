@@ -490,6 +490,18 @@
                 <artifactId>netty-codec-marshalling</artifactId>
                 <version>4.2.17.Final</version>
             </dependency>
+            <!-- Xray findings on the shaded jar (no CVE id). 2.0.70.Final is what
+                 Cassandra/Dropwizard pull in. 2.0.84.Final is the fixed release. -->
+            <dependency>
+                <groupId>io.netty</groupId>
+                <artifactId>netty-tcnative-boringssl-static</artifactId>
+                <version>2.0.84.Final</version>
+            </dependency>
+            <dependency>
+                <groupId>io.netty</groupId>
+                <artifactId>netty-tcnative-classes</artifactId>
+                <version>2.0.84.Final</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
