@@ -33,6 +33,7 @@
         <jetty.version>12.1.14</jetty.version>
         <jersey.version>3.1.10</jersey.version>
         <logback.version>1.6.6</logback.version>
+        <netty.version>4.2.19.Final</netty.version>
         <cxf.version>3.4.5</cxf.version>
         <prometheus.version>0.16.0</prometheus.version>
         <maven.compiler.source>17</maven.compiler.source>
@@ -66,7 +67,7 @@
         <dependency>
             <groupId>com.google.guava</groupId>
             <artifactId>guava</artifactId>
-            <version>33.7.2-jre</version>
+            <version>33.8.0-jre</version>
         </dependency>
         <dependency>
             <groupId>ch.qos.logback</groupId>
@@ -201,7 +202,7 @@
         <dependency>
             <groupId>io.netty</groupId>
             <artifactId>netty-handler</artifactId>
-            <version>4.2.17.Final</version>
+            <version>${netty.version}</version>
         </dependency>
         <dependency>
             <groupId>org.cognitor.cassandra</groupId>
@@ -412,10 +413,72 @@
             <!-- Pin transitive Jetty artifacts from dropwizard-core to ${jetty.version}.
                  The directly-declared jetty-http and jetty-io already use ${jetty.version};
                  these entries ensure all Jetty artifacts resolve to the same patched version. -->
+            <!-- Pin all io.netty:* modules explicitly to ${netty.version} so they
+                 override transitive versions from cassandra-all / dropwizard / amqp-client. -->
+            <dependency>
+                <groupId>io.netty</groupId>
+                <artifactId>netty-buffer</artifactId>
+                <version>${netty.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.netty</groupId>
+                <artifactId>netty-codec</artifactId>
+                <version>${netty.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.netty</groupId>
+                <artifactId>netty-codec-base</artifactId>
+                <version>${netty.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.netty</groupId>
+                <artifactId>netty-codec-compression</artifactId>
+                <version>${netty.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.netty</groupId>
+                <artifactId>netty-codec-marshalling</artifactId>
+                <version>${netty.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.netty</groupId>
+                <artifactId>netty-codec-protobuf</artifactId>
+                <version>${netty.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.netty</groupId>
+                <artifactId>netty-common</artifactId>
+                <version>${netty.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.netty</groupId>
+                <artifactId>netty-handler</artifactId>
+                <version>${netty.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.netty</groupId>
+                <artifactId>netty-resolver</artifactId>
+                <version>${netty.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.netty</groupId>
+                <artifactId>netty-transport</artifactId>
+                <version>${netty.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.netty</groupId>
+                <artifactId>netty-transport-classes-epoll</artifactId>
+                <version>${netty.version}</version>
+            </dependency>
             <dependency>
                 <groupId>io.netty</groupId>
                 <artifactId>netty-transport-native-epoll</artifactId>
-                <version>4.2.17.Final</version>
+                <version>${netty.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.netty</groupId>
+                <artifactId>netty-transport-native-unix-common</artifactId>
+                <version>${netty.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.apache.httpcomponents.core5</groupId>
@@ -435,7 +498,7 @@
             <dependency>
                 <groupId>com.rabbitmq</groupId>
                 <artifactId>amqp-client</artifactId>
-                <version>5.37.0</version>
+                <version>5.38.0</version>
             </dependency>
             <dependency>
                 <groupId>at.yawk.lz4</groupId>
@@ -466,29 +529,6 @@
                 <groupId>org.eclipse.jetty</groupId>
                 <artifactId>jetty-util</artifactId>
                 <version>${jetty.version}</version>
-            </dependency>
-            <!-- Pin netty-codec* to fix CVE — transitive via amqp-client which
-                 pins netty 4.2.12.Final. dependencyManagement overrides the resolved version
-                 without adding these artifacts as new direct compile dependencies to the classpath. -->
-            <dependency>
-                <groupId>io.netty</groupId>
-                <artifactId>netty-codec</artifactId>
-                <version>4.2.17.Final</version>
-            </dependency>
-            <dependency>
-                <groupId>io.netty</groupId>
-                <artifactId>netty-codec-compression</artifactId>
-                <version>4.2.17.Final</version>
-            </dependency>
-            <dependency>
-                <groupId>io.netty</groupId>
-                <artifactId>netty-codec-protobuf</artifactId>
-                <version>4.2.17.Final</version>
-            </dependency>
-            <dependency>
-                <groupId>io.netty</groupId>
-                <artifactId>netty-codec-marshalling</artifactId>
-                <version>4.2.17.Final</version>
             </dependency>
             <!-- Xray findings on the shaded jar (no CVE id). 2.0.70.Final is what
                  Cassandra/Dropwizard pull in. 2.0.84.Final is the fixed release. -->
